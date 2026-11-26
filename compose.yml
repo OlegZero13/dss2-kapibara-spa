@@ -1,0 +1,60 @@
+name: kapibara
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: ${OLLAMA_NUM_PARALLEL:-6}
+      OLLAMA_MAX_LOADED_MODELS: "1"
+      OLLAMA_KEEP_ALIVE: "-1"
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: q8_0
+      OLLAMA_MAX_QUEUE: "64"
+      OLLAMA_CONTEXT_LENGTH: "4096"
+      OLLAMA_NOPRUNE: "1"
+    volumes:
+      - ${OLLAMA_MODELS_DIR:-./data/ollama}:/root/.ollama
+    networks:
+      - backend
+
+  app:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    restart: unless-stopped
+    depends_on:
+      - ollama
+    environment:
+      LLM_BASE_URL: ${LLM_BASE_URL:-http://ollama:11434/v1}
+      LLM_API_KEY: ${LLM_API_KEY:-ollama}
+      LLM_MODEL: ${LLM_MODEL:-qwen2.5:7b}
+      GUARD_MODEL: ${GUARD_MODEL:-}
+      LLM_CONCURRENCY: ${LLM_CONCURRENCY:-6}
+      WORKSHOP_CODE: ${WORKSHOP_CODE:-}
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      MAX_PARTICIPANTS: ${MAX_PARTICIPANTS:-60}
+      GATE_SCHEDULE: ${GATE_SCHEDULE:-0,3,11,22,33,45}
+    ports:
+      - "127.0.0.1:${PORT:-8000}:8000"
+      - "127.0.0.1:${ADMIN_PORT:-8001}:8001"
+    volumes:
+      - app_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - backend
+      - frontend
+
+networks:
+  backend:
+    internal: true
+  frontend: {}
+
+volumes:
+  app_data: {}

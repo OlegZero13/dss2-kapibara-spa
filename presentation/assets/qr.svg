@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300">
+  <rect x="4" y="4" width="292" height="292" fill="#ffffff" stroke="#cc8a19" stroke-width="4" stroke-dasharray="14 10"/>
+  <text x="150" y="150" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="64" font-weight="600" fill="#0a0a0a">QR</text>
+  <text x="150" y="200" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="18" fill="#515151">make qr</text>
+</svg>

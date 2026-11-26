@@ -1,0 +1,37 @@
+.admin { max-width: 1280px; margin: 0 auto; padding: var(--space-4); display: grid; gap: var(--space-4); }
+.admin h2 { font-size: 1.1rem; }
+.panels { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: var(--space-4); }
+.btn-group { display: flex; gap: var(--space-2); flex-wrap: wrap; margin: var(--space-2) 0; }
+button.current { background: var(--primary); color: var(--primary-text); border-color: var(--primary); }
+.kv { display: grid; grid-template-columns: auto 1fr; gap: var(--space-1) var(--space-4); }
+.kv dt { color: var(--text-muted); }
+.kv dd { margin: 0; font-weight: 600; }
+.sched { display: grid; gap: var(--space-1); }
+.sched .item { display: flex; gap: var(--space-3); }
+.sched .item.done { color: var(--text-muted); text-decoration: line-through; }
+.sched .item.next { font-weight: 700; color: var(--primary); }
+.table-wrap { overflow-x: auto; }
+.prompt-text { max-width: 560px; }
+.login { max-width: 400px; margin: var(--space-6) auto; }
+.stage-hints { margin-bottom: var(--space-2); }
+.modal { width: min(440px, 92vw); color: var(--text); }
+.modal::backdrop { background: rgb(0 0 0 / 0.5); }
+.modal input { width: 100%; }
+:root { --primary: var(--beni); --primary-hover: var(--beni-dark); --primary-text: var(--beni-text); --primary-soft: #f6e3df; }
+.admin h1 { font-family: var(--font-serif); font-weight: 600; font-size: 1.9rem; }
+.admin .card { border-top: 3px solid var(--beni); }
+.admin-bar {
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--beni);
+  background-image: repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.04) 0 8px, transparent 8px 16px);
+  color: var(--beni-text);
+  border-radius: 2px;
+}
+.admin-bar h1 { margin: 0; }
+.admin-mark { width: 60px; height: 60px; border-radius: 50%; box-shadow: 0 0 0 2px var(--beni-text); }
+.login { text-align: center; }
+.login .field, .login .error { text-align: left; }
+.login-mark { width: 150px; height: 150px; margin: 0 auto var(--space-3); display: block; }
+.login h2 { font-family: var(--font-serif); font-size: 1.6rem; font-weight: 600; }
+.login .primary { width: 100%; }
